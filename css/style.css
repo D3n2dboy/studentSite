@@ -1,0 +1,137 @@
+@font-face {
+    font-family: "Unbounded";
+    src: url("../fonts/Unbounded-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Unbounded";
+    src: url("../fonts/Unbounded-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Unbounded";
+    src: url("../fonts/Unbounded-Medium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 500;
+}
+
+body {
+    margin: 0;
+    font-family: Unbounded, sans-serif;
+    background: linear-gradient(180deg, #0b0f1a, #0d1325);
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+h1 {
+    font-size: 55px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aab3ff;
+    margin-bottom: 50px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.stat-number {
+    font-size: 55px;
+    font-weight: 500;
+    color: #00ff99;
+}
+
+.section {
+    margin-bottom: 60px;
+}
+
+.section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    border-left: 5px solid #6c7cff;
+    padding-left: 10px;
+}
+
+.card {
+    background: #11182d;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: #18203a;
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #11182d;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    text-align: center;
+}
+
+.modal img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.close {
+    color: white;
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

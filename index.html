@@ -4,89 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
     <title>Как сделать классную презентацию</title>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap');
 
-        body {
-            margin: 0;
-            font-family: Unbounded, sans-serif;
-            background: linear-gradient(180deg, #0b0f1a, #0d1325);
-            color: white;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: auto;
-            padding: 40px 0;
-        }
-
-        h1 {
-            font-size: 48px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #aab3ff;
-            margin-bottom: 50px;
-        }
-
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .stat-number {
-            font-size: 40px;
-            color: #00ff99;
-        }
-
-        .section {
-            margin-bottom: 60px;
-        }
-
-        .section h2 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            border-left: 5px solid #6c7cff;
-            padding-left: 10px;
-        }
-
-        .card {
-            background: #11182d;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            background: #18203a;
-            transform: translateY(-3px);
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #888;
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 32px;
-            }
-
-            .stats {
-                flex-direction: column;
-                gap: 20px;
-            }
-        }
     </style>
 </head>
 
@@ -117,18 +39,18 @@
         <div class="section">
             <h2>01 — Главные правила</h2>
 
-            <div class="card">Не больше 5–6 строк текста на слайде</div>
-            <div class="card">Используй крупный шрифт (минимум 24)</div>
-            <div class="card">Один слайд — одна мысль</div>
-            <div class="card">Добавляй картинки и схемы</div>
+            <div class="card" onclick="openModal('img/01-01.jpg')">Не больше 5–6 строк текста на слайде</div>
+            <div class="card" onclick="openModal('img/01-02.jpg')">Используй крупный шрифт (минимум 24)</div>
+            <div class="card" onclick="openModal('img/01-03.jpg')">Один слайд — одна мысль</div>
+            <div class="card" onclick="openModal('img/01-04.jpg')">Добавляй картинки и схемы</div>
         </div>
 
         <div class="section">
             <h2>02 — Типичные ошибки</h2>
 
-            <div class="card">Слишком мелкий текст</div>
-            <div class="card">Слишком много текста</div>
-            <div class="card">Яркий фон + яркий текст</div>
+            <div class="card" onclick="openModal('img/02-01.jpg')">Слишком мелкий текст</div>
+            <div class="card" onclick="openModal('img/02-02.jpg')">Слишком много текста</div>
+            <div class="card" onclick="openModal('img/02-03.jpg')">Яркий фон + яркий текст</div>
             <div class="card">Чтение слайда слово в слово</div>
         </div>
 
@@ -147,6 +69,32 @@
         Сайт создан для помощи ученикам в подготовке к защите проекта
     </footer>
 
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Пример</h3>
+            <img id="modalImage" src="">
+        </div>
+    </div>
+
+    <script>
+        function openModal(imageName) {
+            document.getElementById("modal").style.display = "flex";
+            document.getElementById("modalImage").src = imageName;
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById("modal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
 </body>
 
 </html>
